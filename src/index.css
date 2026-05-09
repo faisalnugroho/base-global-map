@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 39% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 35% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 35% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 213 94% 68%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 25% 16%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 14%;
+    --ring: 217 91% 60%;
+
+    --radius: 1rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(213 94% 68%));
+    --gradient-bg: radial-gradient(ellipse at top, hsl(222 50% 12%) 0%, hsl(222 39% 6%) 70%);
+    --shadow-glow: 0 10px 40px -10px hsl(217 91% 60% / 0.4);
+    --shadow-card: 0 8px 32px hsl(222 50% 2% / 0.6);
+    --glass-bg: hsl(222 35% 10% / 0.7);
+    --glass-border: hsl(217 91% 60% / 0.15);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-card);
+  }
+  .btn-primary-gradient {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-glow);
+    transition: all 0.3s ease;
+  }
+  .btn-primary-gradient:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 50px -10px hsl(217 91% 60% / 0.6);
+  }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* WhatsApp-like map styling */
+.leaflet-container {
+  background: #aadaff !important;
+  font-family: inherit;
+  outline: none;
+}
+.leaflet-tile {
+  will-change: transform;
+}
+.leaflet-fade-anim .leaflet-tile {
+  transition: opacity 0.2s linear;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-color: #e5e7eb !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 18px !important;
+}
+.leaflet-control-attribution {
+  background: rgba(255,255,255,0.8) !important;
+  color: #4b5563 !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 6px 0 0 0 !important;
+}
+.leaflet-control-attribution a { color: #2563eb !important; }
+.leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18) !important;
+  padding: 4px;
+}
+.leaflet-popup-tip {
+  background: #ffffff !important;
+}
+.leaflet-popup-content {
+  margin: 10px 14px !important;
+  font-size: 13px;
+}
+
+/* WhatsApp-style location pin (pulse) */
+.custom-marker {
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+}
+.wa-pin-wrap {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+.wa-pin-dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1da1f2;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+.wa-pin-pulse {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #1da1f2;
+  opacity: 0.45;
+  animation: wa-pulse 1.8s ease-out infinite;
+}
+@keyframes wa-pulse {
+  0%   { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
